@@ -1,0 +1,6 @@
+{
+ "comment": "Ticket numbers a reply may cite besides its own duplicate_of target (a ticket titled \"[Tracking] ...\" in `similar` is allowed without being listed here). Lint TK33. Add one number per tracking ticket.",
+ "tickets": [
+  1219
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "comment": "Shared settings. Per-machine overrides go in state/config.local.json (not committed), same keys.",
+ "upstream_repo": "tangency-labs/solidcraft",
+ "kit_repo": "dudedagger42/SolidCraft-Triage-Kit",
+ "bots": ["github-actions", "github-actions[bot]"],
+ "maintainers": [],
+ "maintainer_associations": ["OWNER", "MEMBER", "COLLABORATOR"],
+ "skip_labels": ["in progress", "claimed"],
+ "work_item_authors": ["bherbruck", "MarkusReichart", "ChrisNourse", "jmcopp", "ablasik", "dudedagger42"],
+ "report_markers": ["## Actual behavior", "## Reproduction", "## Expected behavior", "## Operation context", "## Steps"],
+ "claim_reaction": "eyes",
+ "repro_wanted_reaction": "rocket",
+ "author_window_s": 120,
+ "claim_expiry_min": 20,
+ "takeover_after_h": 24,
+ "post_gap_s": 6,
+ "comment_limit": {"first": 900, "repro": 2400, "reply": 900},
+ "correction_check_h": 4
+}

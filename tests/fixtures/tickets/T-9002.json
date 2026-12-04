@@ -1,0 +1,17 @@
+{
+ "ticket": 9002,
+ "build": "0.45.0",
+ "signature": "sketch.drag — a line with a vertical constraint and one end on an offset copy does not move",
+ "error": "sketch.drag: reached 0 of the asked move",
+ "of_ops": 5,
+ "from": "rebuild",
+ "ops": [
+  {"cmd": "sketch.create", "params": {"plane": "XY"}},
+  {"cmd": "sketch.line", "params": {"from": [7, 0], "to": [10, 0]}},
+  {"cmd": "sketch.offset", "params": {"curve": "l1", "distance": "1 mm"}},
+  {"cmd": "sketch.constraint.vertical", "params": {"line": "l3"}},
+  {"cmd": "sketch.drag", "params": {"entity": "l3", "from": [7, 0.5], "to": [5, 0.5]}}
+ ],
+ "fails_at": 4,
+ "note": "Test fixture shaped like a from-scratch sketch repro of the pilot; command ids and params are illustrative."
+}

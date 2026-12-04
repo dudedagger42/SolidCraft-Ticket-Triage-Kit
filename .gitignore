@@ -1,0 +1,9 @@
+state/
+builds/
+out/
+log/
+repros/
+work/
+__pycache__/
+*.pyc
+kit/.newest-cache.json

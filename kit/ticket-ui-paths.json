@@ -1,0 +1,12 @@
+{
+ "comment": "UI paths a ticket reply may name (lint TK14). Add a path only with its source: the SolidCraft docs at the tested tag (docs/book/src/guide/troubleshooting.md, docs/design/preferences/pages/*.md) or the tab/panel of `solidcraft-cli commands`. A command with no tab or panel is reached through 'Search commands → <label>', which needs no entry here.",
+ "checked_on": "0.45.0",
+ "paths": [
+  "Preferences › Graphics",
+  "Preferences › Graphics › Graphics API",
+  "Preferences › Graphics › Start in safe graphics mode",
+  "Preferences › Graphics › Curved surfaces",
+  "Preferences › General › Largest file to open: STEP",
+  "Preferences › Keyboard Shortcuts"
+ ]
+}
