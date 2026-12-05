@@ -26,7 +26,8 @@ for tickets. This kit grew out of the original and shares its hostile-input rule
 
 ## How it works
 
-1. **One strong agent per ticket, in batches.** Opus 5.5 at high effort takes 10-15+ tickets at a time, oldest first.
+1. **One strong agent per ticket, in batches.** Opus 5.5 at high effort (preferred; Sonnet 5.5 also works) takes 10-15+
+   tickets at a time, oldest first.
 2. **Reproduce first.** Replay the reporter's design (or a small stand-in) on the newest build with `solidcraft-cli`,
    headless, and cut it to the minimal failing operations.
 3. **Do the whole triage.** Set status, type, layer, area labels and priority; mark duplicates; promote reproduced

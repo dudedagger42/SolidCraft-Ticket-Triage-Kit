@@ -19,6 +19,7 @@ questions, workarounds, closing checks), [templates](docs/tickets-templates.md),
 
 - **Default: Opus 5.5 at high effort, one agent doing the whole ticket.** The pilot's evaluation showed a cheaper
   first pass plus an Opus reviewer did not beat a single strong agent ([eval/README.md](eval/README.md)).
+- **Sonnet 5.5 also works** as that single agent, from the maintainers' use since the pilot; Opus stays preferred.
 - Minimums if you must go cheaper: reproductions need Sonnet 5.5, or Qwen3.8-Flash-Next at Q4 or better; text-only
   sorting (needs-info, duplicates, support from a known family) needs Haiku 5.5 or the same Flash Next model. Nothing
   weaker. The two-tier team pages ([first pass](docs/tickets-haiku.md), [dispatcher](docs/tickets-dispatch.md),
