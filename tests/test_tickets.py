@@ -711,6 +711,10 @@ expect("v3 gate: a hand-off needs no lint result", k.lint_decision(GATE.replace(
 expect("v5.13.2 gate: a post overridden to repro with a reason needs no lint result", k.lint_decision(GATE.replace("0 block(s), 0 warning(s)\n", "") + "\nroute-override: repro (design + failing solid.combine step)\n", GATE_TK)[0], [])
 expect("v5.13.2 gate: an override without a reason still needs one", len(k.lint_decision(GATE.replace("0 block(s), 0 warning(s)\n", "") + "\nroute-override: repro\n", GATE_TK)[0]), 1)
 expect("v3 gate: the repro lane opens the design too", len(k.lint_decision(GATE, GATE_TK, by="repro")[0]), 1)
+# v7.1: decide is back in the one-agent loop (from v5); a team repro lane pastes the queue file's hints instead
+NODECIDE = GATE.replace('{\n "route": "post",\n "t": "2026-11-21T02:13:15Z"\n}\n', "")
+expect("v7.1 gate: a repro decision with no decide output blocks", any("no pasted `decide`" in x["message"] for x in k.lint_decision(NODECIDE, GATE_TK, by="repro")[0]), True)
+expect("v7.1 gate: a team repro lane's queue: line stands in for decide", any("no pasted `decide`" in x["message"] for x in k.lint_decision(NODECIDE + "queue: same signature group as T-9095: compare the minimal operations\n", GATE_TK, by="repro")[0]), False)
 
 # ---- v4 (live batch 2): the design ask never goes over a refusal that names its cause, or over a report with no failure
 SELF = dict(NO_MODEL, title="UNSTITCH: invalid input: the body has one face", repro={"failing": {"command": "surface.unstitch", "error": "invalid input: the body has one face: nothing to unstitch"}})
@@ -858,6 +862,12 @@ D14 = dict(LOG, verdict="duplicate_of", duplicate_of="T-1318")
 expect("v5.14 TK43: duplicate_of without ops_compared", "TK43" in codes(D14), True)
 expect("v5.14 TK43: duplicate_of with both triggers", "TK43" in codes(dict(D14, ops_compared="T-1318: Shell of a loft rect to circle; this: same steps, same message")), False)
 expect("v5.14 TK44: a stand-in that only reaches the message", "TK44" in codes(dict(LOG, standin=True)), True)
+SRC = "crates/app/src/dialogs.rs:6571, the dialog sends no start when its end lookup fails"
+expect("v7.1 TK44: reproduced from a stand-in plus the source path the app sends", "TK44" in codes(dict(LOG, standin=True, source_path=SRC)), False)
+expect("v7.1 TK44: a source path does not make not_reproduced", "TK44" in codes(dict(LOG, standin=True, verdict="not_reproduced", source_path=SRC)), True)
+expect("v7.1 TK44: a source path needs file:line", "TK44" in codes(dict(LOG, standin=True, source_path="the dialog")), True)
+expect("v7.1 TK42: a deliberate guard is support, never feature", any("feature when" in x["message"] for x in k.lint_log_row(dict(L2, refusal_site="crates/a/src/b.rs:10, deliberate yes"))), False)
+expect("v7.1 families: the Intel start-up families point at the v5 canonical", sorted({f["canonical"] for f in k.families() if f["id"].startswith("intel-")}), ["T-360"])
 expect("v5.14 TK43: similar tickets not opened", "TK43" in blocks(FIXED, ticket(), "fixed_since", by="repro", log={"fix_checked": "x"}), True)
 expect("v5.14 facts: similar_to_open lists a new similar ticket", k.facts(ticket(similar={"tickets": [{"id": 1012, "status": "new"}]}))["similar_to_open"], ["T-1012"])
 

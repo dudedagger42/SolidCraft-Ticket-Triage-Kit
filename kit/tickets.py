@@ -1753,19 +1753,22 @@ def refusal_and_dup_issues(r):
         if not m:
             out.append(("TK42", "reproduced on an app refusal (no SMLib, solidcore, status or panic in it) needs `refusal_site`: "
                         "'<file>:<line>, deliberate yes|no[, why]' from the source at the newest tag (repro page question 3). "
-                        "A deliberate guard is support, or feature when the ask remains"))
+                        "A deliberate guard is support (v7.1: never feature)"))
         elif m.group(1).lower() == "yes" and not re.search(r"\bwrong\b|\bmisreads?\b|\bbug\b", m.group(2), re.I):
             out.append(("TK42", "refusal_site says the guard is deliberate, and the verdict is reproduced: a deliberate guard is support "
-                        "(feature when the ask remains), unless you write why the guard is wrong here (', deliberate yes, wrong: ...')"))
+                        "(not feature), unless you write why the guard is wrong here (', deliberate yes, wrong: ...')"))
     if verdict == "duplicate_of":
         oc = str(r.get("ops_compared") or "")
         if len(oc) < 20 or not re.search(r"\bmine\b|\bthis\b|\bours?\b|\blane\b|\breporter\b", oc, re.I) or not re.search(r"T-\d+|#\d+|target|canonical", oc):
             out.append(("TK43", "duplicate_of needs `ops_compared`: the target's trigger and this ticket's own, both spelled out "
                         "('T-1318: Shell of a loft rect->circle; this: same steps, same message'). The same message from other "
                         "operations is reproduced, a second case"))
-    if verdict in ("reproduced", "not_reproduced") and r.get("standin") and not str(r.get("standin_follows_steps") or "").lower().startswith("yes"):
-        out.append(("TK44", f"{verdict} from a stand-in needs `standin_follows_steps: yes, <how>`: the reporter's commands and picks in "
-                    "their order, not only the message. A stand-in that only reaches the message is needs_info (the same-error template)"))
+    # v7.1 (back from v5): a source read that shows the app sending what the stand-in fails on is a result, not needs_info
+    source_ok = verdict == "reproduced" and bool(re.match(r"^\s*[\w./-]+\.\w+:\d+\s*,\s*\S", str(r.get("source_path") or "")))
+    if verdict in ("reproduced", "not_reproduced") and r.get("standin") and not source_ok and not str(r.get("standin_follows_steps") or "").lower().startswith("yes"):
+        out.append(("TK44", f"{verdict} from a stand-in needs `standin_follows_steps: yes, <how>` (the reporter's commands and picks in "
+                    "their order, not only the message), or for reproduced `source_path: <file>:<line>, <what the app sends>` (the source "
+                    "read that shows the app sending what fails). Neither: needs_info (the same-error template)"))
     return out
 
 
@@ -2099,6 +2102,10 @@ def lint_decision(text, ticket=None, by="first"):
     route = re.search(r'"route": "(\w+)"', text)
     if by == "first" and not route:
         add("no pasted `decide` output: the route, verdict, template and priority come from `decide`, not from a reading")
+    elif by == "repro" and not route and not re.search(r"^queue:\s*\S", text, re.M):
+        # v7.1 (back from v5): the one-agent loop skipped `decide`, and with it the duplicate and UI-parameter hints
+        add("no pasted `decide` output: working alone, answer the first-pass questions and paste `decide` (route and hints) before "
+            "the verdict; in a team, paste the queue file's hints as a `queue:` line")
     override = re.search(r"^route-override: repro\b\W+\w", text, re.M | re.I)  # decide said post, the lane hands it on
     results = LINT_RESULT.findall(text)
     if (by == "repro" or (route and route.group(1) == "post" and not override)) and not results:

@@ -1,9 +1,6 @@
 # Tickets repro lane (Sonnet 5.5, or Qwen3.8-Flash-Next at Q4 or better)
 
 You take the tickets the first pass queued ([tickets-haiku.md](tickets-haiku.md)) and write each one's single reply.
-**First a quick look, 10 minutes: it often settles the ticket. Only then a full repro, capped at 25 minutes.**
-Why this page reads as it does: most rejected drafts had the right verdict and a reply that could not be posted,
-or skipped one check (the source not read, a similar ticket not opened, an issue cited from its title).
 
 Pass `claude-sonnet-5-5`, not the alias.
 [commands, searches, verdict rows, minimizing, the repro file](tickets-ref-commands.md) ·
@@ -30,14 +27,15 @@ Pass `claude-sonnet-5-5`, not the alias.
    `state/tickets/T-N.json` in the [redacted shape](tickets-ref-fields.md#saved-ticket-redacted-shape), written
    with Write, values verbatim; attachments into `state/tickets/T-N/` (under 10 MB is never
    "too large"). `python -X utf8 kit/tickets.py facts state/tickets/T-N.json`, pasted into `OUT/T-N/decision.md`:
-   its `t` is your start time. Read the queue file's hints.
-   **A follow-up** (the reporter replied to our comment): re-read the live ticket now and again before you hand
-   in. A triager has the last comment → skip it, one line in `LOG/review.md`. Reply from the
+   its `t` is your start time. **Then `decide`**: alone, the [six questions](tickets-haiku.md#six-questions-in-this-order)
+   into `T-N.answers.json`, `decide`, pasted; in a team, the queue file's hints as a `queue:` line. Answer each hint
+   in `decision.md` before the verdict.
+   **A follow-up:** re-read the live ticket; a triager has the last comment → skip it; else the
    [follow-up template](tickets-templates.md#follow-up-the-reporter-replied-to-our-comment).
 2. **Quick look, 10 minutes.** In this order, stopping when the questions below are answered:
    - every attachment, one line each under `## Attachments`: the screenshot's panel title, dialog, ticked boxes
      and feature list; the log to its end; the design's `eval` (`timeline[].error`, `warning`);
-   - every ticket in `facts.similar_to_open`: `get_ticket`, read **our comments** on it, not its status; log
+   - every ticket in `similar_answered` and `similar_to_open`: `get_ticket`, read **our comments** on it, not its status; log
      `similar_opened` (TK43). A `facts` family: its trigger and look-alike, and for a crash the crash families first;
    - the command list (`solidcraft-cli commands`): the command's inputs, shortcut, tab; the settings doc;
    - [issue searches](tickets-ref-commands.md#github-searches-gh) in solidcraft and solidcore on every ticket, no
@@ -60,8 +58,9 @@ Pass `claude-sonnet-5-5`, not the alias.
 
 1. **Does something already answer it?** Read the thread first. The reporter says it is solved or gone → say so in
    one line, no question; a failure you ran still counts. A maintainer already answered → post nothing: one line in
-   `LOG/review.md`. A similar ticket we answered with the same failure → duplicate_of **that ticket**, its issue
-   beside it, and the fix it names is tested; an answer the message itself gives stays support. Then the first
+   `LOG/review.md`. A ticket in `similar_answered` or a hint → open it: the same failure is duplicate_of **that
+   ticket**, its issue beside it, never instead of it. An issue filed from this ticket (newer, its own case) is its
+   promotion, never its canonical. Then the first
    pass's proposal against the line itself: does the setting act in the reporter's mode, is the issue the same
    case and still open?
 2. **Does it fail here, on the newest build?** The same innermost error → it reproduces. Fails on the reporter's
@@ -69,28 +68,30 @@ Pass `claude-sonnet-5-5`, not the alias.
    not_reproduced, only if a run took the path the log shows: the CLI skips save, open and dialogs.
    **A stand-in follows the reporter's steps and sends the picks the app sends** (`standin_follows_steps`, TK44),
    and carries every feature that made the failing body (a mirror, a pattern, an import). One that matches only
-   the message proves nothing either way: needs_info, the same-error template. Its numbers are your own round
-   values, their source listed in the notes.
+   the message needs the source path that sends those parameters: found → reproduced (`source_path`), else
+   needs_info. Its numbers are your own round values, their source listed in the notes.
 3. **Is the refusal deliberate?** Before "reproduced" on a refusal that is not the kernel's (no SMLib, solidcore,
    status code or panic in it), a UI behaviour or a "can't do X" report: `git -C <solidcraft> grep -n "<6-10 words
    of the message>" v<newest>`, then read the guard, its comment and its test at that tag. Log `refusal_site:
    <file>:<line>, deliberate yes|no[, <why>]` (TK42). Deliberate (written to refuse exactly this input, with a
-   comment or test saying why) → support: what the guard protects and what to do instead; feature if the ask
-   remains. A guard that misreads the input, a missing case, a TODO → go on.
+   comment or test saying why) → support: what the guard protects and what to do instead; never feature. A guard
+   that misreads the input, a missing case, a TODO → go on.
    **Then: is the message the true cause, and could the user have fixed it from that?** Yes, the design confirms it
    and the remedy ran → support. It misreads the input, its remedy is already in place, a tolerance is to blame, or
    you had to dig the cause out of the design → reproduced.
 4. **Can the reporter's exact result be made today?** By another input or command → support. Only approximated, or
-   the app says "not supported yet" → feature, with what builds today. A refused blend where you found what limits
+   the app says "not supported yet", with no deliberate guard (question 3) → feature, with what builds today. A refused blend where you found what limits
    it, and a run reaches the exact result another way → reproduced.
 5. **What does the source say, where no run can show it?** Read it at the newest tag before the verdict; the code
    decides, not the direction of the report. A deliberate guard, or behaviour the code or docs describe as
    intended → support (question 3). A help text, tooltip or dialog label promises it and the code cannot do it →
-   reproduced from the source, `P1`. No promise anywhere → feature, `P2`. The code does not settle it and nothing
-   could be run → needs_info: "I could not test this:", what you read, one ask.
+   reproduced from the source, `P1`. **A source read that confirms what the reporter saw is a result:** reproduced,
+   not needs_info. No promise anywhere → feature, `P2`. The code does not settle it and nothing could be run →
+   needs_info: "I could not test this:", what you read, one ask.
 6. **Is it the same trigger as a known issue or ticket?** The same innermost error and the same trigger →
    duplicate_of, your run as the check, `ops_compared` naming the target's trigger and yours (TK43). A family or
-   `group_canonical` whose own trigger your run has → duplicate_of its canonical, `family` in the log line. The
+   `group_canonical` whose own trigger your run has → duplicate_of that canonical ticket, `family` in the log line.
+   The
    same error from other operations, the row's look-alike, or only a generic status (1001, 1006) in common →
    reproduced, "a second case": a wrong duplicate buries a new bug.
 7. **Did the run change the priority?** Built on the reporter's build and not on the newest: a regression, `P0`,

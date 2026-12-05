@@ -21,6 +21,11 @@ engineering work, close what is finished, and post one reply.** A lane that only
 
 Every bug report gets a run, unless the thread already settles it.
 
+- **`decide` first** (`kit/tickets.py facts`, the six first-pass answers, then `decide`, pasted into decision.md).
+  Its route and hints set the verdict class: a family row or a checked duplicate it posts is the verdict; every
+  hint it prints on a repro route (a similar ticket to compare, the UI callers to read) is answered before the
+  verdict. The [seven questions](docs/tickets-sonnet-repro.md#seven-questions-in-this-order) settle the rest.
+
 - **Newest build, RCs included** (`kit/getbuild.sh ensure rc` and `ensure latest`; use the newer). Headless only:
   `solidcraft-cli`, never the desktop app. Never say a build is missing: install it.
 - **In-app reports carry the design.** `download_attachment` the design (kind `design`) into
@@ -40,8 +45,10 @@ Every bug report gets a run, unless the thread already settles it.
 - **Time box:** a 10-minute quick look first (attachments, similar tickets, issue searches, the command list, a small
   stand-in), then at most 25 minutes of replay. At 25 minutes hand in what you have ("not cut further: k of n").
 - **Deliberate refusals:** before calling a refusal a bug, find its guard in the source at the tested release tag
-  (`git grep` the message), read the guard, its comment and its test. Deliberate → support. A guard that misreads
-  the input → reproduced.
+  (`git grep` the message), read the guard, its comment and its test. Deliberate → support, never feature, also
+  when the message says "not supported yet". A guard that misreads the input → reproduced.
+- **A source read is a result.** A source read that shows the app doing what the reporter saw (a dialog that sends
+  the parameter the command refuses, a label that promises what the code cannot do) is reproduced, not needs_info.
 - **Only what ran.** "Tested", "reproduced", "could not reproduce", a workaround, "fixed in", a cause, a UI path or a
   behaviour claim needs a run or a source read in this ticket. Nothing ran → "I could not test this:" and why.
 
@@ -90,7 +97,14 @@ A duplicate takes its canonical's priority. A needs_info bug keeps the priority 
 ## 4. Duplicates
 
 - Check first: `list_groups` (reports that failed the same way), `search_tickets` with the title and the error's
-  words, and every ticket in `similar`. Open each candidate and read **our** comments on it, not its status.
+  words, every ticket in `similar` and every ticket a `decide` hint names. Open each candidate and read **our**
+  comments on it, not its status.
+- **The target is a ticket first.** A similar ticket we answered with the same failure → duplicate_of that ticket,
+  its issue beside it, never the issue instead. A known family → the canonical ticket in
+  `kit/ticket-families.json`, not a newer report of it. A GitHub issue is the target only when no ticket carries
+  the case.
+- **An issue filed from this ticket** (opened after it, carrying this ticket's own build, design or steps) is this
+  ticket's promotion, never its canonical: the verdict comes from your run, and the ticket links that issue.
 - **Same innermost error and the same trigger → `mark_duplicate`** onto the canonical ticket, with your run as the
   check and both triggers named in the log line (`ops_compared`).
 - Same error from other operations, the family's look-alike, or only a generic status (1001, 1006) in common →

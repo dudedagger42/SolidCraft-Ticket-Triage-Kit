@@ -76,7 +76,7 @@ A cand line has `route` `text` and a verdict from `needs_info`, `duplicate_of`, 
    "largest ... that fits" → it points into the model: `answer_source: none`. It states the cause and what to do
    ("needs a ...", "no ... yet", a limit, a format) → `error_text` or `screenshot`, that line in `answer_evidence`:
    the repro lane confirms it. Never ask the reporter what the app already said.
-5. **Is it already tracked?** Open every issue the reporter linked and every ticket in `facts.similar_to_open`
+5. **Is it already tracked?** Open every issue the reporter linked and every ticket in `similar_answered` and `similar_to_open`
    (read our comments on it, not its status; `similar_opened`), with its issue: `gh issue view`. Then search twice
    with `gh search issues` and no `--state` flag, on every ticket: the goal in plain words, then the refusal's
    words. An app-UI report (a panel, a click, no command error): also the feature or panel name in two words, with

@@ -208,7 +208,8 @@ model is drawn on screen (display or UI, `P1`). "Cosmetic" and "the right comman
    v5.14 (lint-log and lint): `similar_opened` ("T-a what it is, T-b ...": each `facts.similar` ticket opened, our
    comments read, not its status), `refusal_site` ("<file>:<line>, deliberate yes|no[, why]", for reproduced on an app
    refusal, TK42), `ops_compared` (for duplicate_of: the target's trigger and this one's, TK43),
-   `standin` + `standin_follows_steps` ("yes, <how>", for a verdict from a stand-in, TK44).
+   `standin` + `standin_follows_steps` ("yes, <how>", for a verdict from a stand-in, TK44), or `source_path`
+   ("<file>:<line>, <what the app sends>": the source read that shows the app sending what the stand-in fails on).
    `signature` and `error` are the ticket's own (app output, not reporter text). No reporter text in the line.
 
 ## Route repro

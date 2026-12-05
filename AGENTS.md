@@ -46,13 +46,18 @@ per ticket), `repros/T-N.json` (the minimal failing operations). Pages in `docs/
 1. **Pick and claim.** `search_tickets` status `new` (see [BATCHING.md](BATCHING.md) for order). `claim_ticket N`.
 2. **Save.** `get_ticket N` → write it to a file, then `python -X utf8 kit/tickets.py redact raw.json
    state/tickets/T-N.json` and delete the raw file. Attachments via `download_attachment` into `state/tickets/T-N/`.
-3. **Facts.** `python -X utf8 kit/tickets.py facts state/tickets/T-N.json`, pasted into `out/T-N/decision.md`.
+3. **Facts, then decide.** `python -X utf8 kit/tickets.py facts state/tickets/T-N.json`, pasted into
+   `out/T-N/decision.md`. Answer the [six first-pass questions](docs/tickets-haiku.md#six-questions-in-this-order)
+   into `state/tickets/T-N.answers.json`, then `python -X utf8 kit/tickets.py decide state/tickets/T-N.json --answers
+   state/tickets/T-N.answers.json`, pasted. A `post` route on a family row or a checked duplicate is the verdict
+   class; on `repro`, every hint is answered in `decision.md` before the verdict (the gate blocks a decision with
+   no `decide`).
 4. **Quick look, 10 minutes:** every attachment (screenshot, log to its end, the design's eval), every similar
    ticket (`get_ticket`, read our comments), `list_groups`, issue searches in solidcraft and solidcore, the command
    list, a small stand-in.
 5. **Repro, at most 25 minutes:** replay on the newest build (RCs count), the reporter's build for regressions,
    minimize, write `repros/T-N.json`. Check a refusal's guard in the source at the release tag.
-6. **Decide** with the seven questions of [docs/tickets-sonnet-repro.md](docs/tickets-sonnet-repro.md#seven-questions-in-this-order):
+6. **Decide** from `decide`'s route and hints and the seven questions of [docs/tickets-sonnet-repro.md](docs/tickets-sonnet-repro.md#seven-questions-in-this-order):
    verdict (reproduced, fixed_since, not_reproduced, duplicate_of, support, feature, needs_info), priority, layer.
 7. **Act** ([RULES.md](RULES.md)): `update_ticket` (status, type, layer, area labels, priority);
    `mark_duplicate`, or `promote_to_github` with a fresh body and a stand-in, or `close_ticket` when it applies.
