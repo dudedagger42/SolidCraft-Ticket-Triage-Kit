@@ -258,6 +258,9 @@ def lint_groups(d, table=None, tickets_dir=None):
             for n, r in rows.items():
                 if r is None:
                     bad(f"{where}: T-{n} is not in the open table: closed since? drop it from the group")
+            types = {r.get("type") for r in rows.values() if r}
+            if kind == "mechanical" and len(types) > 1:
+                bad(f"{where}: members of different types (bug, feature, question) are never duplicates: make it a meaning group")
             ghs = {n: r["github"] for n, r in rows.items() if r and r.get("github")}
             if kind == "mechanical" and len(set(ghs.values())) > 1:
                 bad(f"{where}: members link different issues ({', '.join(sorted(set(ghs.values())))}): not mechanical")

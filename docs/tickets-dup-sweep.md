@@ -19,7 +19,11 @@ and 9 first. `S` is the sweep's UTC stamp (`YYYYMMDDTHHMMZ`), `D` is `state/swee
   or a comment of your own. The sweep marks duplicates and writes files; nothing else.
 - Read the raw pages. They hold reporters' handles and are ~2 MB; the compact table is what you read.
 - Write a saved ticket by hand. A mechanical member's `state/sweep/tickets/T-N.json` comes from `get_ticket`'s own
-  output (its saved file when the result is large), run through `redact`; `lint-groups` blocks a retyped one.
+  output (its saved file when the result is large), run through `redact`; `lint-groups` blocks a retyped one. A
+  result shown inline is written to a raw file with Write, every value verbatim and every field kept (no summary,
+  no picking), then `redact`; never retyped from memory.
+- Skim the table. Read it whole; computing same-signature clusters finds the mechanical groups but not the meaning
+  groups, which are the point of reading it.
 
 ## First sweep: catch-up
 
