@@ -129,6 +129,8 @@ expect("lint-groups: no email in a group", any("email" in m for m in lint(groups
 expect("lint-groups: a member no longer open", any("not in the open table" in m for m in lint(groups(dict(MEAN, members=[{"id": 110}, {"id": 999}])))), True)
 expect("lint-groups: answered needs a comment of ours", any("no comment of ours" in m for m in lint(groups(dict(MEAN, canonical_reason="answered")))), True)
 TWOISS = {**TAB, 102: dict(TAB[102], github="core#78")}
+TWOTYPES = {**TAB, 102: dict(TAB[102], ty=TAB[110]["ty"])}
+expect("lint-groups: members of different types are never mechanical", any("different types" in m for m in lint(groups(MECH), table=TWOTYPES)), True)
 expect("lint-groups: members linking different issues", any("different issues" in m for m in lint(groups(MECH), table=TWOISS)), True)
 
 # ---- plan

@@ -67,4 +67,4 @@ Not settled by the pilot or its evaluation; the maintainers decide:
 
 ## Version
 
-7.2.1 (see [CHANGELOG.md](CHANGELOG.md)). License: MIT.
+7.2.2 (see [CHANGELOG.md](CHANGELOG.md)). License: MIT.

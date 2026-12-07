@@ -1,5 +1,8 @@
 # Changelog
 
+## 7.2.2 (2026-12-07)
+- Fix: 7.2.1's type check read the wrong table column and never fired; it reads `ty` now, with a test.
+
 ## 7.2.1 (2026-12-07)
 - From the first live sweep: `lint-groups` blocks a mechanical group whose members differ in type (bug, feature, question). The sweep page says how to save an inline `get_ticket` result (Write it verbatim, then `redact`) and that the table is read whole.
 
