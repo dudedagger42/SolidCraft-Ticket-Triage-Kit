@@ -1,6 +1,7 @@
 # Changelog
 
 ## 7.2.0 (2026-12-07)
+- The first sweep (or one after a gap over 24 h) is a catch-up: every same-signature candidate fetched, cap 150. `lint-groups` blocks a hand-written saved ticket on a mechanical member.
 
 Duplicates move out of per-ticket triage into a whole-queue sweep (Gabe: run it every 6 hours with a Sonnet agent
 that loads all the issues into context and groups them).

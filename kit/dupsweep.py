@@ -249,6 +249,8 @@ def lint_groups(d, table=None, tickets_dir=None):
                     t = saved_ticket(tickets_dir, m["id"])
                     if t is None:
                         bad(f"{where}: no saved T-{m['id']}.json in {tickets_dir}: get_ticket every mechanical member, redacted")
+                    elif t.get("_retyped"):
+                        bad(f"{where}: T-{m['id']}'s saved ticket was retyped (lacks {', '.join(t['_retyped'])}): save get_ticket's own output, redacted, never a hand-written copy")
                     elif ticket_triple(t) != trip:
                         bad(f"{where}: T-{m['id']}'s saved ticket has another signature, command or error than the group says")
         if table is not None:

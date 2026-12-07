@@ -18,6 +18,13 @@ and 9 first. `S` is the sweep's UTC stamp (`YYYYMMDDTHHMMZ`), `D` is `state/swee
 - `close_ticket`, `update_ticket`, `resolve_group`, `promote_to_github`, `delete_ticket`, `create_ticket`, a claim,
   or a comment of your own. The sweep marks duplicates and writes files; nothing else.
 - Read the raw pages. They hold reporters' handles and are ~2 MB; the compact table is what you read.
+- Write a saved ticket by hand. A mechanical member's `state/sweep/tickets/T-N.json` comes from `get_ticket`'s own
+  output (its saved file when the result is large), run through `redact`; `lint-groups` blocks a retyped one.
+
+## First sweep: catch-up
+
+The first sweep after install, or after a sweep gap of over 24 hours, is a catch-up: fetch every same-signature
+candidate (no fetch budget; new members first), and `plan --cap 150`. Then every 6 hours as below, cap 40.
 
 ## Schedule and lock
 
