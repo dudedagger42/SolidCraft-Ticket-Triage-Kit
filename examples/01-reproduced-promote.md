@@ -4,8 +4,8 @@
 the floor edges of a pocket fails with `fillet: blend failed status 1001`. Layer guessed `kernel`
 (`layer_confirmed: false`).
 
-**Quick look:** `list_groups` puts it in the broad "blend failed status 1001" group; its canonical's trigger is a
-fillet across a seam edge, not this one. Issue searches (`fillet 1001`, a phrase of the error with `--match body`)
+**Quick look:** the duplicate sweep puts it in the broad "blend failed status 1001" meaning group (a hint, never
+mechanical); its canonical's trigger is a fillet across a seam edge, not this one. Issue searches (`fillet 1001`, a phrase of the error with `--match body`)
 found no open issue with a pocket-floor trigger.
 
 **Repro:** the design's replay fails on 0.54.0 and on 0.53.0 with the same innermost error. Minimized from 14

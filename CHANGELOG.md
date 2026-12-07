@@ -1,5 +1,37 @@
 # Changelog
 
+## 7.2.0 (2026-12-07)
+- The first sweep (or one after a gap over 24 h) is a catch-up: every same-signature candidate fetched, cap 150. `lint-groups` blocks a hand-written saved ticket on a mechanical member.
+
+Duplicates move out of per-ticket triage into a whole-queue sweep (the maintainer: run it every 6 hours with a Sonnet agent
+that loads all the issues into context and groups them).
+
+- **New page [docs/tickets-dup-sweep.md](docs/tickets-dup-sweep.md):** a Sonnet session every 6 hours (lock file
+  `state/sweep/LOCK`) pages `search_tickets` for every open ticket, compacts the pages into one table, reads it whole
+  with `list_groups` and the linked issues, and groups tickets by meaning. **Mechanical** groups (same signature,
+  failing command and error, checked on each member's saved ticket) are marked onto the canonical (the promoted
+  ticket, else the one we answered, else the oldest; the issue beside it), at most 40 per sweep, the rest queued.
+  **Meaning** groups are never closed by the sweep: they go to `state/sweep/groups.json` as hints. A generic blend
+  status (1001, 1006), a crash bucket, members on different issues and a closed canonical issue are never
+  mechanical. It writes `state/sweep/<stamp>/report.md`.
+- **New `kit/dupsweep.py`** (stdlib): `compact` (redacted one-line-per-ticket TSV: no handles, emails, paths or
+  coordinates; in-app titles folded into their signature), `lint-groups` (schema, all three fields equal across a
+  mechanical group and equal to the saved tickets, canonical rules, one group per ticket, members still open),
+  `plan --cap 40` (the exact `mark_duplicate` calls with a reply that passes the ticket lints, TK11/TK27/TK33/TK37,
+  and links the issue), `hints` (a ticket's group for per-ticket triage; a sweep over 12 hours old counts as none).
+- **Per-ticket triage** (RULES.md 4, AGENTS.md, BATCHING.md, the first-pass and repro pages, the checklist and two
+  examples): no duplicate search of its own (no `list_groups`, no duplicate `search_tickets`); it reads the sweep's
+  group with `dupsweep.py hints`. No group → not a duplicate, unless its own run proves the same failure as a ticket
+  the sweep missed: then it marks it and logs it in `state/sweep/missed.jsonl` for the next sweep. Everything else
+  in 7.1 is unchanged; to keep the repro page under its one-page cap, "also when the error looks new" was cut from
+  the issue-search line ("on every ticket" already says it).
+- **No ticket notes:** the tickets MCP has no private note on a ticket (`add_note` is for pull requests, `comment` is
+  seen by the reporter), so the sweep's group hints live only in `groups.json`, read through `hints`.
+- Dry run 2026-12-07 (read-only): 2,889 open tickets in 29 pages; the compact table with the server groups and
+  linked issue titles is 309k chars, about 77k tokens: one Sonnet context with room to reason. Split fallback:
+  `compact --type b` and `--type fq`.
+- Tests: new tests/test_dupsweep.py (compact, lint-groups, plan, hints, the docs).
+
 ## 7.1.0 (2026-12-05)
 
 v5's decision rules come back; v7's reply rules, lints and priority rules stay. Why: a dry comparison of v5 and
