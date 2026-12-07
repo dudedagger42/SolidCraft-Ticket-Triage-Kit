@@ -39,8 +39,8 @@ Pass `claude-sonnet-5-5`, not the alias.
      `similar_opened` (TK43). A `facts` family: its trigger and look-alike, and for a crash the crash families first;
    - the command list (`solidcraft-cli commands`): the command's inputs, shortcut, tab; the settings doc;
    - [issue searches](tickets-ref-commands.md#github-searches-gh) in solidcraft and solidcore on every ticket, no
-     `--state` flag, also when the error looks new: the words the user sees, two words only, and a phrase of the
-     error with `--match body`. Then `search_tickets` with the title and the error's words, whatever `similar` holds;
+     `--state` flag: the words the user sees, two words only, and a phrase of the error with `--match body`.
+     Tickets: the [sweep](tickets-dup-sweep.md)'s group (`dupsweep.py hints`), no own search;
    - an app-UI report (a panel, a click, no command error): also `gh search prs` with the feature or panel name;
    - a stand-in of up to 5 features on an empty design.
 3. **Full repro, 25 minutes, if a question is still open.** Replay the reporter's command on the newest build,
@@ -58,7 +58,7 @@ Pass `claude-sonnet-5-5`, not the alias.
 
 1. **Does something already answer it?** Read the thread first. The reporter says it is solved or gone → say so in
    one line, no question; a failure you ran still counts. A maintainer already answered → post nothing: one line in
-   `LOG/review.md`. A ticket in `similar_answered` or a hint → open it: the same failure is duplicate_of **that
+   `LOG/review.md`. A ticket in `similar_answered`, a hint or sweep group → open it: the same failure is duplicate_of **that
    ticket**, its issue beside it, never instead of it. An issue filed from this ticket (newer, its own case) is its
    promotion, never its canonical. Then the first
    pass's proposal against the line itself: does the setting act in the reporter's mode, is the issue the same

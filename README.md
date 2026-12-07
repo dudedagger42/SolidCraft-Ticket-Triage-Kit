@@ -19,10 +19,12 @@ for tickets. This kit grew out of the original and shares its hostile-input rule
 | [BATCHING.md](BATCHING.md) | When to start a batch (10-15 tickets), order, parallel workers, the batch report |
 | [examples/](examples/) | Synthetic examples of finished triages, one per verdict |
 | [eval/](eval/) | What the kit was tested on and what that settled; the [checklist](eval/CHECKLIST.md) for spot checks |
+| [docs/tickets-dup-sweep.md](docs/tickets-dup-sweep.md) | The duplicate sweep: one Sonnet session every 6 hours groups the whole open queue, marks mechanical duplicates, leaves the rest as group hints |
 | `docs/tickets-*.md` | The detailed pages: the repro loop, templates, commands and minimizing, fields and decision rows, failure families, UI reports, the two-tier team mode |
 | `kit/tickets.py` | Offline tooling: `facts`, `decide`, `redact`, `lint` (TK01-TK45 plus the GitHub kit's comment lints), `gate`, `lint-repro`, `lint-log`, `stats`, `score` |
+| `kit/dupsweep.py` | The duplicate sweep's tooling: `compact` (the open queue as one table), `lint-groups`, `plan` (the exact `mark_duplicate` calls, capped), `hints` (a ticket's sweep group for per-ticket triage) |
 | `kit/getbuild.sh`, `kit/getbuild.ps1` | Install official SolidCraft releases (RCs too), checked against GitHub's digest |
-| `tests/test_tickets.py` | Offline selftest: `python -X utf8 tests/test_tickets.py` |
+| `tests/test_tickets.py`, `tests/test_dupsweep.py` | Offline selftests: `python -X utf8 tests/test_tickets.py`, `python -X utf8 tests/test_dupsweep.py` |
 
 ## How it works
 
@@ -33,7 +35,9 @@ for tickets. This kit grew out of the original and shares its hostile-input rule
 3. **Do the whole triage.** Set status, type, layer, area labels and priority; mark duplicates; promote reproduced
    engineering work to GitHub with a body written fresh (exact commands, error, build and a stand-in model, nothing
    of the reporter's); close what is finished.
-4. **One reply**, from a template, checked by the lints, a fresh-context read and the gate before it is posted.
+4. **Duplicates in one sweep.** Every 6 hours a Sonnet session reads the whole open queue at once and groups it;
+   per-ticket triage reads the group instead of searching on its own.
+5. **One reply**, from a template, checked by the lints, a fresh-context read and the gate before it is posted.
 
 The kit never talks to the tickets system and holds no token: the agent's own MCP tools read and write, and
 `kit/tickets.py` works on the saved, redacted ticket JSON.
@@ -63,4 +67,4 @@ Not settled by the pilot or its evaluation; the maintainers decide:
 
 ## Version
 
-7.0.0 (see [CHANGELOG.md](CHANGELOG.md)). License: MIT.
+7.2.0 (see [CHANGELOG.md](CHANGELOG.md)). License: MIT.

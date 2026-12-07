@@ -3,7 +3,8 @@
 **Ticket (our summary):** private, in-app report from 0.54.0, design attached. Chamfer on a counterbored hole edge
 fails with the same innermost error as the canonical T-9050 of its signature group.
 
-**Quick look:** `list_groups` names T-9050 as the canonical; we answered it with minimal operations (a hole with a
+**Quick look:** the duplicate sweep's group (`dupsweep.py hints`, a meaning group: the error matched but the sweep
+could not tell the trigger) names T-9050 as the canonical; we answered it with minimal operations (a hole with a
 counterbore, chamfer on the step edge) and it links an open solidcore issue. `get_ticket 9050`: our comment there
 names the trigger.
 

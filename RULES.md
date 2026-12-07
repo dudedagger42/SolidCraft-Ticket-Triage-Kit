@@ -96,9 +96,15 @@ A duplicate takes its canonical's priority. A needs_info bug keeps the priority 
 
 ## 4. Duplicates
 
-- Check first: `list_groups` (reports that failed the same way), `search_tickets` with the title and the error's
-  words, every ticket in `similar` and every ticket a `decide` hint names. Open each candidate and read **our**
-  comments on it, not its status.
+- **The duplicate sweep finds them, not the ticket loop.** Every 6 hours one Sonnet session loads the whole open
+  queue, groups it, marks the mechanical duplicates (same signature, failing command and error) and records the rest
+  as group hints ([docs/tickets-dup-sweep.md](docs/tickets-dup-sweep.md)). Per-ticket triage runs no duplicate search
+  of its own (no `list_groups`, no duplicate `search_tickets`): `python -X utf8 kit/dupsweep.py hints
+  state/tickets/T-N.json` prints the ticket's sweep group. Open its canonical, and the tickets in `similar` and the
+  `decide` hints as before, and read **our** comments on each, not its status; the rules below decide.
+- **No group → not a duplicate**, unless your own run proves the same failure (same innermost error, same trigger)
+  as a ticket the sweep missed. Then mark it, and add one line to `state/sweep/missed.jsonl` for the next sweep.
+  A sweep over 12 hours old counts as none: tell your user.
 - **The target is a ticket first.** A similar ticket we answered with the same failure → duplicate_of that ticket,
   its issue beside it, never the issue instead. A known family → the canonical ticket in
   `kit/ticket-families.json`, not a newer report of it. A GitHub issue is the target only when no ticket carries

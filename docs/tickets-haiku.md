@@ -83,8 +83,10 @@ A cand line has `route` `text` and a verdict from `needs_info`, `duplicate_of`, 
    `gh search issues` and `gh search prs`. The same request or case → `canonical` = the link; a closed one also
    gets `canonical_closed: true` and goes to repro, which tests the fix. Nothing found → write nothing about
    issues. An issue is cited only after it was opened.
-   **An empty `similar` is not a search:** "no other ticket" is written only after `search_tickets` with the
-   crashing module or the error's words, logged in `ticket_search`.
+   **Duplicate tickets come from the sweep** ([dup sweep](tickets-dup-sweep.md)), not your own search:
+   `python -X utf8 kit/dupsweep.py hints state/tickets/T-N.json`; a group's canonical is opened like the similar
+   ones. No group → not a duplicate. "No other ticket" is written only from that, logged in `ticket_search`
+   (`sweep <stamp>: no group`).
 6. **What is there to go on?** Set `kind`, `steps_complete`, `standin` and `answer_source` as they are, not as you
    hope. A line you found is a proposal: it rides to the repro lane in the queue file. With no design, no steps, no
    stand-in, no line and no issue, `decide` posts the one ask. **Each ask has one case:** the design ask, a command

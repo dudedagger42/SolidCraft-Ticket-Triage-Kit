@@ -1,6 +1,8 @@
 # Batching
 
-The live setup that settled the pilot: **one Opus agent (high effort) works tickets in batches.**
+The live setup that settled the pilot: **one Opus agent (high effort) works tickets in batches.** Beside it, the
+duplicate sweep (one Sonnet session every 6 hours, [docs/tickets-dup-sweep.md](docs/tickets-dup-sweep.md)) groups
+the whole open queue; batches read its groups.
 
 ## When to start a batch
 
@@ -18,8 +20,10 @@ The live setup that settled the pilot: **one Opus agent (high effort) works tick
 2. App `solidcraft` first, then the others (`list_apps`). Oldest first, unless your user asks otherwise.
 3. Second queue when `new` is empty: tickets already `triaged` by someone else with no GitHub link and no comment
    from us. They still need the repro, the reply and the promote.
-4. **Group before you work.** Sort the batch by signature group (`list_groups`) and by failing command. Work the
-   canonical or the clearest ticket of a group first; the rest are often duplicates or second cases of it.
+4. **Group before you work.** Sort the batch by the duplicate sweep's groups (`python -X utf8 kit/dupsweep.py hints
+   state/tickets/T-N.json`; [docs/tickets-dup-sweep.md](docs/tickets-dup-sweep.md)) and by failing command. Work the
+   canonical or the clearest ticket of a group first; the rest are often duplicates or second cases of it. The
+   sweep marks the mechanical duplicates itself; the batch runs no duplicate search of its own.
 5. One ticket at a time, start to finish: claim, quick look, repro, fields, duplicate/promote/close, reply, release,
    log line. Never leave a ticket half-written at the end of a batch.
 

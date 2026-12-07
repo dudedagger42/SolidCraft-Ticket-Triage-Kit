@@ -28,8 +28,9 @@ on a **bold** line makes the result wrong, any other no makes it minor.
 - [ ] **Layer set by where the fix lands**, confirmed before any promote.
 - [ ] Status `triaged`, or `waiting` after an ask; type set; area labels only from `list_labels`, none removed.
 - [ ] Priority by the table (blends, crashes, regressions P0; other failures P1; drawings and core requests P2).
-- [ ] Duplicates: `list_groups`, ticket search and issue search done; candidates opened, our comments read; the
-      trigger compared, not only the message.
+- [ ] Duplicates: the sweep's group read (`dupsweep.py hints`) and issue search done; candidates opened, our
+      comments read; the trigger compared, not only the message. No group and no run proving the same failure → not
+      a duplicate.
 - [ ] **Promote only for reproduced engineering work, after a GitHub search, with a fresh body holding the minimized
       commands, the exact error, the build and a stand-in verified failing.**
 - [ ] Not promoted when the group's canonical already links an issue.

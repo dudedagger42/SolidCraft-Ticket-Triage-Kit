@@ -15,6 +15,10 @@ questions, workarounds, closing checks), [templates](docs/tickets-templates.md),
 [known failure families](docs/tickets-ref-families.md), [UI reports](docs/tickets-ref-ui.md),
 [lints](docs/lints.md).
 
+**Duplicates are a separate job:** a Sonnet session sweeps the whole open queue every 6 hours
+([docs/tickets-dup-sweep.md](docs/tickets-dup-sweep.md)). The per-ticket loop reads its group and runs no duplicate
+search of its own.
+
 ## Model
 
 - **Default: Opus 5.5 at high effort, one agent doing the whole ticket.** The pilot's evaluation showed a cheaper
@@ -53,8 +57,9 @@ per ticket), `repros/T-N.json` (the minimal failing operations). Pages in `docs/
    class; on `repro`, every hint is answered in `decision.md` before the verdict (the gate blocks a decision with
    no `decide`).
 4. **Quick look, 10 minutes:** every attachment (screenshot, log to its end, the design's eval), every similar
-   ticket (`get_ticket`, read our comments), `list_groups`, issue searches in solidcraft and solidcore, the command
-   list, a small stand-in.
+   ticket (`get_ticket`, read our comments), the sweep's group (`python -X utf8 kit/dupsweep.py hints
+   state/tickets/T-N.json`, open its canonical; no duplicate search of your own, RULES.md 4), issue searches in
+   solidcraft and solidcore, the command list, a small stand-in.
 5. **Repro, at most 25 minutes:** replay on the newest build (RCs count), the reporter's build for regressions,
    minimize, write `repros/T-N.json`. Check a refusal's guard in the source at the release tag.
 6. **Decide** from `decide`'s route and hints and the seven questions of [docs/tickets-sonnet-repro.md](docs/tickets-sonnet-repro.md#seven-questions-in-this-order):
