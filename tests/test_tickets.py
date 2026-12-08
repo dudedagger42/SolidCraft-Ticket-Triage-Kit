@@ -745,6 +745,9 @@ open(os.path.join(TD, "T-9501", "log.txt"), "w", encoding="utf-8").write("[warn 
 DISP = dict(NO_MODEL, number=9501, title="The window stays grey", signature=None, repro={"failing": {}}, attachments=[{"kind": "log"}])
 f5 = k.facts(ticket(**DISP), os.path.join(TD, "T-9501.json"))
 expect("v5 facts: a graphics fault in the saved log", (f5["log_graphics"], k.facts(ticket(**DISP))["log_graphics"]), (True, False))
+expect("7.2.3: 'the device was lost' and 'GPU: Out of Memory' are graphics faults",
+       [bool(k.GRAPHICS_FAULT.search(s)) for s in ("wgpu error: the device was lost", "GPU: Out of Memory", "out of video memory", "Out of memory: kernel heap")],
+       [True, True, True, False])
 expect("v5 decide: display with a graphics fault in the log -> the A/B ask", k.decide(f5, ans(kind="display"))["template"], "needs-info-display")
 d5 = k.decide(k.facts(ticket(**DISP)), ans(kind="display"))
 expect("v5 decide: display with no fault in the log -> repro, the screenshot first", (d5["route"], "screenshot" in " ".join(d5["hints"])), ("repro", True))

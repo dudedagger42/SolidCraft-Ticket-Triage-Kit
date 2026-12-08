@@ -484,7 +484,7 @@ def similar_answered(similar):
     return seen
 
 
-GRAPHICS_FAULT = re.compile(r"Graphics fallback|device is lost|DeviceLost|Software rasterizer|llvmpipe|safe graphics mode|"
+GRAPHICS_FAULT = re.compile(r"Graphics fallback|device (?:is|was) lost|DeviceLost|GPU: Out of Memory|out of (?:GPU|video) memory|Software rasterizer|llvmpipe|safe graphics mode|"
                             r"crashed while starting (?:vulkan|dx12|gl|metal)", re.I)
 AT_STARTUP = re.compile(r"\bduring start-?up\b|\bafter launch\b", re.I)
 
